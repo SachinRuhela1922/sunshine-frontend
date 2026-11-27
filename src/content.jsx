@@ -1,8 +1,12 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { api } from './api.js';
-import fallback from './fallbackContent.js';
+import baseFallback from './fallbackContent.js';
+import pagesFallback from './pagesContent.js';
 import { opt } from './img.js';
 import { yearsSince } from './utils.js';
+
+// built-in copy = original defaults + richer inner-page defaults
+const fallback = { ...baseFallback, ...pagesFallback };
 
 const Ctx = createContext(null);
 export const useContent = () => useContext(Ctx);

@@ -16,8 +16,9 @@ export default function Enquiries({ toast }) {
     <div className="item" key={q._id}>
       <div className="item-head"><span>{q.name} <small>({new Date(q.createdAt).toLocaleString()})</small></span>
         <button className="del" onClick={() => del(q._id)}>Delete</button></div>
-      <p>{q.message}</p>
-      <small>{q.phone} {q.email && '| ' + q.email}</small>
+      {q.subject && <p><b>Subject:</b> {q.subject}</p>}
+      <p style={{ whiteSpace: 'pre-line' }}>{q.message}</p>
+      <small>{q.phone} {q.email && "| " + q.email}</small>
     </div>
   ));
 }

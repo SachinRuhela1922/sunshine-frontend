@@ -45,7 +45,7 @@ export default {
   "gallery": {
    "title": "Gallery",
    "subtitle": "Moments from our campus",
-   "banner": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=70"
+   "banner": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1400&q=70"
   },
   "news": {
    "title": "School News",
@@ -60,7 +60,7 @@ export default {
   "social": {
    "title": "Social Updates",
    "subtitle": "Our latest posts from Instagram and Facebook",
-   "banner": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=70"
+   "banner": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1400&q=70"
   },
   "contact": {
    "title": "Contact Us",
@@ -159,7 +159,7 @@ export default {
    "caption": "Reading time"
   },
   {
-   "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=70",
+   "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=700&q=70",
    "caption": "Annual function"
   },
   {
@@ -200,7 +200,7 @@ export default {
    "title": "Annual Day Celebration",
    "date": "15 Dec 2026",
    "desc": "Cultural programs and prize distribution.",
-   "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=70"
+   "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=900&q=70"
   },
   {
    "title": "Science Exhibition",
