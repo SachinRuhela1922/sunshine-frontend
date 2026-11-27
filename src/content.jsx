@@ -46,24 +46,39 @@ export function ContentProvider({ children }) {
   const [state, setState] = useState({ data: cached, ready: !!cached, error: false, offline: false });
 
   useEffect(() => {
-    let alive = true, tries = 0, timer;
+    let alive = true, tries = 0, timer, inFlight = false, shown = !!cached;
+    // first visit + slow server (Render free tier wakes up in 30-60s): open the site with the
+    // built-in copy after 9s, but KEEP waiting for the real response and swap it in when it arrives
+    const slow = cached ? null : setTimeout(() => {
+      if (alive && !shown) { shown = true; setState({ data: withYears(fallback), ready: true, error: false, offline: true }); }
+    }, 9000);
     const load = () => {
-      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 9000));
-      Promise.race([api('/api/content'), timeout])
+      if (inFlight) return;
+      inFlight = true; clearTimeout(timer);
+      api('/api/content')
         .then(async (data) => {
+          tries = 0;
           writeCache(data);
-          if (!cached && tries === 0) await preload(critical(data), 2500);
+          if (!shown) await preload(critical(data), 2500);
+          shown = true; clearTimeout(slow);
           if (alive) setState({ data: withYears(fill(data, fallback)), ready: true, error: false, offline: false });
         })
         .catch(() => {
-          if (!alive) return;
-          // server slow / sleeping / down: open the site with the built-in content, keep retrying quietly
-          if (!cached && tries === 0) setState({ data: withYears(fallback), ready: true, error: false, offline: true });
-          if (++tries < 8) timer = setTimeout(load, 8000);
-        });
+          // server down / network error: retry with backoff, never give up (max 30s apart)
+          if (alive) timer = setTimeout(load, Math.min(30000, 3000 * 2 ** tries++));
+        })
+        .finally(() => { inFlight = false; });
     };
     load();
-    return () => { alive = false; clearTimeout(timer); };
+    // coming back to the tab / app (phones keep tabs open for days) -> fetch the latest content
+    const onVisible = () => { if (document.visibilityState === 'visible') load(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+    return () => {
+      alive = false; clearTimeout(timer); clearTimeout(slow);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+    };
   }, []);
 
   return <Ctx.Provider value={state}>{children}</Ctx.Provider>;
